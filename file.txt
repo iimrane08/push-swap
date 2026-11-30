@@ -1,0 +1,28 @@
+push_swap/
+├── Makefile
+├── README.md
+├── push_swap.h
+├── libft/                  (ila bghiti tkhdm b libft)
+│   ├── Makefile
+│   └── ...
+└── src/
+    ├── main.c
+    ├── parsing.c
+    ├── parsing_utils.c
+    ├── stack_init.c
+    ├── stack_utils.c
+    ├── free.c
+    ├── ops_swap.c
+    ├── ops_push.c
+    ├── ops_rotate.c
+    ├── ops_reverse.c
+    ├── counter.c
+    ├── disorder.c
+    ├── normalize.c
+    ├── sort_small.c
+    ├── sort_simple.c
+    ├── sort_medium.c
+    ├── sort_complex.c
+    ├── sort_adaptive.c
+    ├── bench.c
+    └── flags.c
