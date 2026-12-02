@@ -1,0 +1,29 @@
+push-swap/
+├── a.out
+├── bench.c
+├── counter.c
+├── disorder.c
+├── file.txt
+├── flags.c
+├── free.c
+├── main.c
+├── Makefile
+├── normalize.c
+├── operators
+│   ├── op_push.c
+│   ├── op_reverse.c
+│   ├── op_rotate.c
+│   └── op_swap.c
+├── parsing.c
+├── parsing_utils.c
+├── push_swap.h
+├── README.md
+├── sorts
+│   ├── sort_adaptive.c
+│   ├── sort_complex.c
+│   ├── sort_medium.c
+│   ├── sort_simple.c
+│   └── sort_small.c
+├── stack_init.c
+├── stack_utils.c
+└── utils.c

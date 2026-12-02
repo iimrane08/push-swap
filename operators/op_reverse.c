@@ -6,7 +6,7 @@
 /*   By: aisabri <aisabri@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 11:27:43 by aisabri           #+#    #+#             */
-/*   Updated: 2026/12/02 12:00:48 by aisabri          ###   ########.fr       */
+/*   Updated: 2026/12/02 16:29:10 by aisabri          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,15 +41,18 @@ static void	reverse(t_node **stack)
 void	rra(t_node **stack_a)
 {
 	reverse(stack_a);
+	ft_putstr_fd("rra\n", 1);
 }
 
 void	rrb(t_node **stack_b)
 {
 	reverse(stack_b);
+	ft_putstr_fd("rrb\n", 1);
 }
 
 void	rrr(t_node **stack_a, t_node **stack_b)
 {
 	reverse(stack_a);
 	reverse(stack_b);
+	ft_putstr_fd("rrr\n", 1);
 }

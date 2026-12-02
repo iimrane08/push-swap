@@ -6,7 +6,7 @@
 /*   By: aisabri <aisabri@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 10:05:06 by aisabri           #+#    #+#             */
-/*   Updated: 2026/12/02 11:28:47 by aisabri          ###   ########.fr       */
+/*   Updated: 2026/12/02 16:49:35 by aisabri          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,15 +37,18 @@ static void	rotate(t_node **head)
 void	ra(t_node **stack_a)
 {
 	rotate(stack_a);
+	ft_putstr_fd("ra\n", 1);
 }
 
 void	rb(t_node **stack_b)
 {
 	rotate(stack_b);
+	ft_putstr_fd("rb\n", 1);
 }
 
-void	rr(t_node	**stack_a, t_node	**stack_b)
+void	rr(t_node **stack_a, t_node **stack_b)
 {
 	rotate(stack_a);
 	rotate(stack_b);
+	ft_putstr_fd("rr\n", 1);
 }
