@@ -6,7 +6,7 @@
 /*   By: aisabri <aisabri@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 11:27:43 by aisabri           #+#    #+#             */
-/*   Updated: 2026/12/02 11:49:44 by aisabri          ###   ########.fr       */
+/*   Updated: 2026/12/02 12:00:48 by aisabri          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,9 +18,38 @@ static void	reverse(t_node **stack)
 	t_node	*last;
 	t_node	*last_node;
 	t_node	*current;
+	t_node	*current_node;
 	
 	if (stack_size(*stack) < 2)
 		return ;
 	current = *stack;
-	
+	while (current->next->next)
+		current = current->next;
+	current_node = *stack;
+	while (current_node)
+	{
+		last_node = current_node;
+		current_node = current_node->next;
+	}
+	first = *stack;
+	last = last_node;
+	last->next = first;
+	*stack = last;
+	current->next = NULL;
+}
+
+void	rra(t_node **stack_a)
+{
+	reverse(stack_a);
+}
+
+void	rrb(t_node **stack_b)
+{
+	reverse(stack_b);
+}
+
+void	rrr(t_node **stack_a, t_node **stack_b)
+{
+	reverse(stack_a);
+	reverse(stack_b);
 }
