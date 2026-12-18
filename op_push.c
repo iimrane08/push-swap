@@ -1,52 +1,48 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   op_rotate.c                                        :+:      :+:    :+:   */
+/*   op_push.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: aisabri <aisabri@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/03 11:45:02 by aisabri           #+#    #+#             */
-/*   Updated: 2026/12/17 18:29:51 by aisabri          ###   ########.fr       */
+/*   Created: 2026/12/03 15:40:34 by aisabri           #+#    #+#             */
+/*   Updated: 2026/12/18 10:43:16 by aisabri          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../push_swap.h"
+#include "push_swap.h"
 
-int	rotate(t_stack *stack)
+int	push(t_stack *src, t_stack *dest)
 {
 	int	save;
 
-	if (!stack || stack->size < 2)
+	if (!src || !dest || src->size == 0)
 		return (0);
-	save = stack->data[0];
-	shift_up(stack);
-	stack->data[stack->size - 1] = save;
+	if (dest->size >= dest->capacity)
+		return (0);
+	save = src->data[0];
+	shift_up(src);
+	src->size--;
+	dest->size++;
+	shift_down(dest);
+	dest->data[0] = save;
 	return (1);
 }
 
-void	ra(t_stack *a)
+void	pa(t_stack *a, t_stack *b)
 {
-	if (rotate(a))
+	if (push(b, a))
 	{
-		ft_putstr_fd("ra\n", 1);
-		count_op(a, OP_RA);
+		ft_putstr_fd("pa\n", 1);
+		count_op(a, OP_PA);
 	}
 }
 
-void	rb(t_stack *b)
+void	pb(t_stack *a, t_stack *b)
 {
-	if (rotate(b))
+	if (push(a, b))
 	{
-		ft_putstr_fd("rb\n", 1);
-		count_op(b, OP_RB);
-	}
-}
-
-void	rr(t_stack *a, t_stack *b)
-{
-	if (rotate(a) || rotate(b))
-	{
-		ft_putstr_fd("rr\n", 1);
-		count_op(a, OP_RR);
+		ft_putstr_fd("pb\n", 1);
+		count_op(a, OP_PB);
 	}
 }

@@ -6,11 +6,11 @@
 /*   By: aisabri <aisabri@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 18:22:49 by aisabri           #+#    #+#             */
-/*   Updated: 2026/12/15 09:20:04 by aisabri          ###   ########.fr       */
+/*   Updated: 2026/12/18 10:42:59 by aisabri          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../push_swap.h"
+#include "push_swap.h"
 
 void	sort_simple(t_stack *a, t_stack *b)
 {

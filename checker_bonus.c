@@ -1,18 +1,18 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   checker.c                                          :+:      :+:    :+:   */
+/*   checker_bonus.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: aisabri <aisabri@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 11:19:28 by aisabri           #+#    #+#             */
-/*   Updated: 2026/12/17 19:51:48 by aisabri          ###   ########.fr       */
+/*   Updated: 2026/12/18 10:36:23 by aisabri          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../push_swap.h"
-#include "checker.h"
-#include "get_next_line.h"
+#include "push_swap.h"
+#include "checker_bonus.h"
+#include "gnl_bonus.h"
 
 static void	zero_stack(t_stack *s)
 {

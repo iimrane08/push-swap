@@ -4,31 +4,35 @@ CHECKER = checker
 CC      = cc
 CFLAGS  = -Wall -Wextra -Werror
 
-SRCS = main.c stack_init.c stack_utils.c free.c utils.c \
-       disorder.c normalize.c counter.c bench.c flags.c parsing.c \
-       parsing_utils.c operators/op_push.c operators/op_reverse.c \
-       operators/op_rotate.c operators/op_swap.c sorts/sort_adaptive.c \
-       sorts/sort_complex.c sorts/sort_medium.c sorts/sort_simple.c \
-       sorts/sort_small.c sorts/sort_utils.c run.c ft_split.c
+COMMON_SRCS = stack_init.c stack_utils.c free.c utils.c \
+              disorder.c normalize.c counter.c bench.c flags.c \
+              parsing.c parsing_utils.c op_push.c \
+              op_reverse.c op_rotate.c \
+              op_swap.c sort_adaptive.c \
+              sort_complex.c sort_medium.c \
+              sort_simple.c sort_small.c \
+              sort_utils.c ft_split.c
+
+SRCS = main.c $(COMMON_SRCS)
+
+BONUS_SRCS = checker_bonus.c checker_utils_bonus.c \
+             gnl_bonus.c gnl_utils_bonus.c
 
 OBJ = $(SRCS:.c=.o)
-
-BONUS_SRCS = bonus/checker.c bonus/checker_utils.c \
-             bonus/get_next_line.c bonus/get_next_line_utils.c
-
+COMMON_OBJ = $(COMMON_SRCS:.c=.o)
 BONUS_OBJ = $(BONUS_SRCS:.c=.o)
 
-all: $(NAME) $(CHECKER)
+all: $(NAME)
 
 $(NAME): $(OBJ)
 	$(CC) $(CFLAGS) $(OBJ) -o $(NAME)
 
-$(CHECKER): $(BONUS_OBJ)
-	$(CC) $(CFLAGS) $(BONUS_OBJ) -o $(CHECKER)
-
 bonus: $(CHECKER)
 
-%.o: %.c push_swap.h
+$(CHECKER): $(COMMON_OBJ) $(BONUS_OBJ)
+	$(CC) $(CFLAGS) $(COMMON_OBJ) $(BONUS_OBJ) -o $(CHECKER)
+
+%.o: %.c
 	$(CC) $(CFLAGS) -c $< -o $@
 
 clean:

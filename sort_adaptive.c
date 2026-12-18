@@ -1,38 +1,25 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   sort_utils.c                                       :+:      :+:    :+:   */
+/*   sort_adaptive.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: aisabri <aisabri@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/06 19:44:15 by aisabri           #+#    #+#             */
-/*   Updated: 2026/12/15 09:20:11 by aisabri          ###   ########.fr       */
+/*   Created: 2026/12/07 22:45:27 by aisabri           #+#    #+#             */
+/*   Updated: 2026/12/18 10:43:16 by aisabri          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../push_swap.h"
+#include "push_swap.h"
 
-void	rotate_to_top(t_stack *a, int pos)
+void	sort_adaptive(t_stack *a, t_stack *b, double disorder)
 {
-	int	rotations;
-
-	if (!a || a->size <= 1 || pos < 0 || pos >= a->size)
+	if (is_sorted(a))
 		return ;
-	if (pos <= a->size / 2)
-	{
-		while (pos > 0)
-		{
-			ra(a);
-			pos--;
-		}
-	}
+	if (disorder < 0.2)
+		sort_simple(a, b);
+	else if (disorder < 0.5)
+		sort_medium(a, b);
 	else
-	{
-		rotations = a->size - pos;
-		while (rotations > 0)
-		{
-			rra(a);
-			rotations--;
-		}
-	}
+		sort_complex(a, b);
 }

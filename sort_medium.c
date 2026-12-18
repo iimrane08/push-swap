@@ -6,11 +6,11 @@
 /*   By: aisabri <aisabri@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 11:54:45 by aisabri           #+#    #+#             */
-/*   Updated: 2026/12/16 09:08:53 by aisabri          ###   ########.fr       */
+/*   Updated: 2026/12/18 10:43:16 by aisabri          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../push_swap.h"
+#include "push_swap.h"
 
 static int	get_chunks(int stack_size)
 {

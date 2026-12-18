@@ -6,11 +6,11 @@
 /*   By: aisabri <aisabri@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 22:45:16 by aisabri           #+#    #+#             */
-/*   Updated: 2026/12/16 11:30:26 by aisabri          ###   ########.fr       */
+/*   Updated: 2026/12/18 10:43:16 by aisabri          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../push_swap.h"
+#include "push_swap.h"
 
 static void	radix_pass(t_stack *a, t_stack *b, int bit)
 {

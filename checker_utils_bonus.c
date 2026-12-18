@@ -1,17 +1,17 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   checker_utils.c                                    :+:      :+:    :+:   */
+/*   checker_utils_bonus.c                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: aisabri <aisabri@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 18:51:45 by aisabri           #+#    #+#             */
-/*   Updated: 2026/12/17 19:53:31 by aisabri          ###   ########.fr       */
+/*   Updated: 2026/12/18 10:36:41 by aisabri          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "checker.h"
-#include "../push_swap.h"
+#include "checker_bonus.h"
+#include "push_swap.h"
 
 int	handle_swap(char *line, t_stack *a, t_stack *b)
 {
