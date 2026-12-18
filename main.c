@@ -6,7 +6,7 @@
 /*   By: aisabri <aisabri@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 16:35:18 by aisabri           #+#    #+#             */
-/*   Updated: 2026/12/17 11:51:16 by aisabri          ###   ########.fr       */
+/*   Updated: 2026/12/18 10:56:23 by aisabri          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -74,4 +74,3 @@ int	main(int argc, char **argv)
 	free_stack(&b);
 	return (0);
 }
-

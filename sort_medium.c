@@ -6,7 +6,7 @@
 /*   By: aisabri <aisabri@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 11:54:45 by aisabri           #+#    #+#             */
-/*   Updated: 2026/12/18 10:43:16 by aisabri          ###   ########.fr       */
+/*   Updated: 2026/12/18 10:55:40 by aisabri          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,7 +26,7 @@ static void	push_chunk(t_stack *a, t_stack *b, int chunk_start, int chunk_end)
 {
 	int	i;
 	int	rank;
-	int count;
+	int	count;
 
 	i = 0;
 	count = a->size;

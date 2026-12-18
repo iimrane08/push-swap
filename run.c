@@ -6,14 +6,13 @@
 /*   By: aisabri <aisabri@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 22:35:43 by aisabri           #+#    #+#             */
-/*   Updated: 2026/12/17 10:26:18 by aisabri          ###   ########.fr       */
+/*   Updated: 2026/12/18 11:10:08 by aisabri          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-static void	run_strategy(t_stack *a, t_stack *b,
-		t_flags *f, double disorder)
+static void	run_strategy(t_stack *a, t_stack *b, t_flags *f, double disorder)
 {
 	if (f->strategy == SIMPLE)
 		sort_simple(a, b);

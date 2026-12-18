@@ -6,7 +6,7 @@
 /*   By: aisabri <aisabri@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 11:19:28 by aisabri           #+#    #+#             */
-/*   Updated: 2026/12/18 10:36:23 by aisabri          ###   ########.fr       */
+/*   Updated: 2026/12/18 11:08:28 by aisabri          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,7 +35,8 @@ static int	read_instructions(t_stack *a, t_stack *b)
 	char	*line;
 	int		len;
 
-	while ((line = get_next_line(0)) != NULL)
+	line = get_next_line(0);
+	while (line != NULL)
 	{
 		len = ft_strlen(line);
 		if (len > 0 && line[len - 1] == '\n')
@@ -68,7 +69,7 @@ int	main(int argc, char **argv)
 	if (!parse_args(argv + 1, argc - 1, &a))
 		return (exit_error(&a, &b));
 	if (!read_instructions(&a, &b))
-	return (exit_error(&a, &b));
+		return (exit_error(&a, &b));
 	if (is_sorted(&a) && b.size == 0)
 		ft_putstr_fd("OK\n", 1);
 	else

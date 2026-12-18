@@ -6,15 +6,15 @@
 /*   By: aisabri <aisabri@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 06:33:27 by aisabri           #+#    #+#             */
-/*   Updated: 2026/12/16 17:48:05 by aisabri          ###   ########.fr       */
+/*   Updated: 2026/12/18 10:55:28 by aisabri          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-static void free_split(char **split)
+static void	free_split(char **split)
 {
-	int i;
+	int	i;
 
 	i = 0;
 	while (split[i])
