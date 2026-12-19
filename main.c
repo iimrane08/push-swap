@@ -6,7 +6,7 @@
 /*   By: aisabri <aisabri@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 16:35:18 by aisabri           #+#    #+#             */
-/*   Updated: 2026/12/18 10:56:23 by aisabri          ###   ########.fr       */
+/*   Updated: 2026/12/19 12:02:47 by aisabri          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,12 +37,11 @@ static int	exit_error(t_stack *a, t_stack *b)
 	return (1);
 }
 
-static int	prepare(t_stack *a, t_stack *b, char **argv,
-		int arg_count, int capacity)
+static int	prepare(t_stack *a, t_stack *b, char **argv, t_input p)
 {
-	if (!init_stack(a, capacity) || !init_stack(b, capacity))
+	if (!init_stack(a, p.capacity) || !init_stack(b, p.capacity))
 		return (0);
-	if (!parse_args(argv, arg_count, a) || !normalize(a))
+	if (!parse_args(argv, p.arg_count, a) || !normalize(a))
 		return (0);
 	return (1);
 }
@@ -53,21 +52,20 @@ int	main(int argc, char **argv)
 	t_stack	a;
 	t_stack	b;
 	t_stats	stats;
-	int		arg_count;
-	int		capacity;
+	t_input	p;
 
 	init_program(&a, &b, &stats);
 	if (argc < 2)
 		return (0);
 	if (!parse_flags(argc, argv, &f))
 		return (exit_error(&a, &b));
-	arg_count = argc - f.first_arg;
-	if (arg_count == 0)
+	p.arg_count = argc - f.first_arg;
+	if (p.arg_count == 0)
 		return (0);
-	capacity = count_numbers(argv + f.first_arg, arg_count);
-	if (capacity == 0)
+	p.capacity = count_numbers(argv + f.first_arg, p.arg_count);
+	if (p.capacity == 0)
 		return (exit_error(&a, &b));
-	if (!prepare(&a, &b, argv + f.first_arg, arg_count, capacity))
+	if (!prepare(&a, &b, argv + f.first_arg, p))
 		return (exit_error(&a, &b));
 	run(&a, &b, &f);
 	free_stack(&a);

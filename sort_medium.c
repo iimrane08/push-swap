@@ -6,7 +6,7 @@
 /*   By: aisabri <aisabri@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 11:54:45 by aisabri           #+#    #+#             */
-/*   Updated: 2026/12/19 09:46:17 by aisabri          ###   ########.fr       */
+/*   Updated: 2026/12/19 11:26:40 by aisabri          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,11 +53,11 @@ static void	push_back(t_stack *a, t_stack *b)
 	}
 }
 
-static void push_all_chunks(t_stack *a, t_stack *b,
+static void	push_all_chunks(t_stack *a, t_stack *b,
 		int stack_size, int chunk_size)
 {
-	int chunk_start;
-	int chunk_end;
+	int	chunk_start;
+	int	chunk_end;
 
 	chunk_end = stack_size - 1;
 	while (chunk_end >= 0)

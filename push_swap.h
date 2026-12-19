@@ -6,7 +6,7 @@
 /*   By: aisabri <aisabri@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 05:46:20 by aisabri           #+#    #+#             */
-/*   Updated: 2026/12/17 18:37:11 by aisabri          ###   ########.fr       */
+/*   Updated: 2026/12/19 12:01:57 by aisabri          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,6 +60,12 @@ typedef struct s_flags
 	int			bench;
 	int			first_arg;
 }	t_flags;
+
+typedef struct s_input
+{
+	int		arg_count;
+	int		capacity;
+}	t_input;
 
 int		init_stack(t_stack *s, int n);
 void	free_stack(t_stack *s);
