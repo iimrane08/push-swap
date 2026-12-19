@@ -6,7 +6,7 @@
 /*   By: aisabri <aisabri@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 11:54:45 by aisabri           #+#    #+#             */
-/*   Updated: 2026/12/18 10:55:40 by aisabri          ###   ########.fr       */
+/*   Updated: 2026/12/19 09:46:17 by aisabri          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,23 +41,6 @@ static void	push_chunk(t_stack *a, t_stack *b, int chunk_start, int chunk_end)
 	}
 }
 
-static void	push_all_chunks(t_stack *a, t_stack *b,
-		int stack_size, int chunk_size)
-{
-	int	chunk_start;
-	int	chunk_end;
-
-	chunk_start = 0;
-	while (chunk_start < stack_size)
-	{
-		chunk_end = chunk_start + chunk_size - 1;
-		if (chunk_end >= stack_size)
-			chunk_end = stack_size - 1;
-		push_chunk(a, b, chunk_start, chunk_end);
-		chunk_start = chunk_end + 1;
-	}
-}
-
 static void	push_back(t_stack *a, t_stack *b)
 {
 	int	pos;
@@ -67,6 +50,24 @@ static void	push_back(t_stack *a, t_stack *b)
 		pos = find_max_pos(b);
 		rotate_to_top(b, pos);
 		pa(a, b);
+	}
+}
+
+static void push_all_chunks(t_stack *a, t_stack *b,
+		int stack_size, int chunk_size)
+{
+	int chunk_start;
+	int chunk_end;
+
+	chunk_end = stack_size - 1;
+	while (chunk_end >= 0)
+	{
+		chunk_start = chunk_end - chunk_size + 1;
+		if (chunk_start < 0)
+			chunk_start = 0;
+		push_chunk(a, b, chunk_start, chunk_end);
+		push_back(a, b);
+		chunk_end = chunk_start - 1;
 	}
 }
 
@@ -80,7 +81,6 @@ void	sort_medium(t_stack *a, t_stack *b)
 		return ;
 	stack_size = a->size;
 	chunks = get_chunks(stack_size);
-	chunk_size = stack_size / chunks;
+	chunk_size = (stack_size + chunks - 1) / chunks;
 	push_all_chunks(a, b, stack_size, chunk_size);
-	push_back(a, b);
 }
