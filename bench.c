@@ -6,7 +6,7 @@
 /*   By: aisabri <aisabri@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 22:43:53 by aisabri           #+#    #+#             */
-/*   Updated: 2026/12/14 23:49:39 by aisabri          ###   ########.fr       */
+/*   Updated: 2026/12/20 18:10:11 by aisabri          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,8 +48,7 @@ static void	print_strategy(t_stack *a, t_flags *f, double disorder)
 static void	print_ops(t_stats *stats)
 {
 	const char	*names[OP_COUNT] = {"sa", "sb", "ss", "pa", "pb",
-		"ra", "rb", "rr", "rra", "rrb", "rrr"
-	};
+		"ra", "rb", "rr", "rra", "rrb", "rrr"};
 	int			i;
 
 	ft_putstr_fd("[bench] ", 2);
