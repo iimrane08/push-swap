@@ -6,7 +6,7 @@
 /*   By: aisabri <aisabri@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 08:57:15 by aisabri           #+#    #+#             */
-/*   Updated: 2026/12/20 12:03:14 by aisabri          ###   ########.fr       */
+/*   Updated: 2026/12/20 18:31:49 by aisabri          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,7 +40,6 @@ static char	*read_to_stash(int fd, char *stash)
 		check = ft_strjoin(stash, buff);
 		if (!check)
 			return (free_and_null(stash, buff));
-		free(stash);
 		stash = check;
 	}
 	free(buff);
