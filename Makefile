@@ -10,18 +10,21 @@ SRCS =	stack_init.c stack_utils.c free.c utils.c \
 		op_swap.c sort_adaptive.c \
 		sort_complex.c sort_medium.c \
 		sort_simple.c sort_small.c \
-		sort_utils.c ft_split.c run.c main.c
+		sort_utils.c ft_split.c run.c
 
 BONUS_SRCS = checker_bonus.c checker_utils_bonus.c \
 			 gnl_bonus.c gnl_utils_bonus.c
 
+MAIN = main.c
+
+MAIN_OBJ = $(MAIN:.c=.o)
 OBJ = $(SRCS:.c=.o)
 BONUS_OBJ = $(BONUS_SRCS:.c=.o)
 
 all: $(NAME)
 
-$(NAME): $(OBJ)
-	$(CC) $(CFLAGS) $(OBJ) -o $(NAME)
+$(NAME): $(OBJ) $(MAIN_OBJ)
+	$(CC) $(CFLAGS) $(OBJ) $(MAIN_OBJ) -o $(NAME)
 
 bonus: $(CHECKER)
 
@@ -32,7 +35,7 @@ $(CHECKER): $(OBJ) $(BONUS_OBJ)
 	$(CC) $(CFLAGS) -c $< -o $@
 
 clean:
-	rm -f $(OBJ) $(BONUS_OBJ)
+	rm -f $(OBJ) $(BONUS_OBJ) $(MAIN_OBJ)
 
 fclean: clean
 	rm -f $(NAME) $(CHECKER)
