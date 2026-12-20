@@ -6,7 +6,7 @@
 /*   By: aisabri <aisabri@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 11:19:28 by aisabri           #+#    #+#             */
-/*   Updated: 2026/12/18 11:08:28 by aisabri          ###   ########.fr       */
+/*   Updated: 2026/12/20 16:36:39 by aisabri          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,6 +47,7 @@ static int	read_instructions(t_stack *a, t_stack *b)
 			return (0);
 		}
 		free(line);
+		line = get_next_line(0);
 	}
 	return (1);
 }
