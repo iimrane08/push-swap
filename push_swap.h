@@ -6,7 +6,7 @@
 /*   By: aisabri <aisabri@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 05:46:20 by aisabri           #+#    #+#             */
-/*   Updated: 2026/12/19 12:01:57 by aisabri          ###   ########.fr       */
+/*   Updated: 2026/12/20 11:00:23 by aisabri          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -114,6 +114,7 @@ void	rrb(t_stack *b);
 void	rrr(t_stack *a, t_stack *b);
 
 void	rotate_to_top(t_stack *a, int pos);
+void	rotate_b_to_top(t_stack *a, int pos);
 void	sort_small(t_stack *a, t_stack *b);
 void	sort_simple(t_stack *a, t_stack *b);
 void	sort_medium(t_stack *a, t_stack *b);

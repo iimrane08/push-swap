@@ -6,7 +6,7 @@
 /*   By: aisabri <aisabri@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 11:54:45 by aisabri           #+#    #+#             */
-/*   Updated: 2026/12/19 11:26:40 by aisabri          ###   ########.fr       */
+/*   Updated: 2026/12/20 10:59:58 by aisabri          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,7 +48,7 @@ static void	push_back(t_stack *a, t_stack *b)
 	while (b->size > 0)
 	{
 		pos = find_max_pos(b);
-		rotate_to_top(b, pos);
+		rotate_b_to_top(b, pos);
 		pa(a, b);
 	}
 }
