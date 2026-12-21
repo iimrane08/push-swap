@@ -6,7 +6,7 @@
 /*   By: aisabri <aisabri@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 16:35:18 by aisabri           #+#    #+#             */
-/*   Updated: 2026/12/19 12:02:47 by aisabri          ###   ########.fr       */
+/*   Updated: 2026/12/21 14:24:47 by aisabri          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,7 +61,7 @@ int	main(int argc, char **argv)
 		return (exit_error(&a, &b));
 	p.arg_count = argc - f.first_arg;
 	if (p.arg_count == 0)
-		return (0);
+		return (exit_error(&a, &b));
 	p.capacity = count_numbers(argv + f.first_arg, p.arg_count);
 	if (p.capacity == 0)
 		return (exit_error(&a, &b));
