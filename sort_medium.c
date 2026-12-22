@@ -14,15 +14,11 @@
 
 static int	get_chunks(int stack_size)
 {
-	int	count;
 	int	chunks;
 
-	count = 1;
-	while (count * count < stack_size)
-		count++;
-	chunks = count / 2;
-	if (chunks < 1)
-		chunks = 1;
+	chunks = 1;
+	while (chunks * chunks < stack_size)
+		chunks++;
 	return (chunks);
 }
 
